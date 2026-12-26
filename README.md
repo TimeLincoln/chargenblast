@@ -32,10 +32,38 @@ Licensed GPL-3.0 ([`LICENSE`](LICENSE)).
 ## Playing it (a native PC port)
 
 [`port/`](port/) is a native port of the game: the game's code is built for the PC from the C above, with a runtime that plays the console's
-graphics, sound, controllers, saves and (with GekkoNet) rollback netplay. [`port/package/`](port/package) is a launcher that makes the game from
-your own disc image (`.gdi` or `.cue`) and then plays it: it checks the disc, writes the C from the recipe, builds the game and starts it. Nothing made
-from the game is in the package. Linux (an AppImage, [`port/package/linux/`](port/package/linux)) first; the Windows build is in
-[`port/windows/`](port/windows). No release has been made yet.
+graphics, sound, controllers and saves. Nothing made from the game is in this repo or in the download: the launcher makes the game on your
+machine from your own disc image.
+
+**Release 0.0.1 (Linux, an AppImage).** Start it and point it at your disc image (`.gdi` or `.cue`; it also looks beside itself). It checks the
+disc, writes the game's C from [`port/package/recipe.json`](port/package/recipe.json), builds the game (a few minutes, with a progress bar) and
+starts it. The next start plays at once. The Windows build exists in [`port/windows/`](port/windows) but has only been run under wine, and has no
+release yet. CHD images are not supported.
+
+### Control schemes
+
+Pick one in the menu (**CONTROLS** tab). The game only uses A (fire), L and R (move along the lane), the D-pad and the stick; B, X and Y are the
+three weapons. **CONTROL GUIDE** draws the pad or the keyboard and mouse with what each control does in the scheme in use.
+
+| scheme | how it plays |
+|---|---|
+| **Classic controls** | As on the console: the stick aims, the triggers and shoulder buttons are L and R. |
+| **Modern controls** | The left stick moves (left is L, right is R) and the right stick aims. The face buttons sit on the triggers and bumpers: right trigger A (fire), left trigger X, left bumper Y, right bumper B. The face buttons still work. |
+| **Keyboard and mouse** | The mouse aims and its left button fires. A and D move (L and R), Q W E are the weapons (X Y B). Z X C V are A B X Y; arrows and Enter are the menus. |
+
+Keyboard keys and gamepad buttons can be rebound in the menu. Player 2 uses the next gamepad. Rumble can be switched off.
+
+### Enhancements
+
+Press F1 in the game for the menu (tabs: Controls, Settings, Display, Cheats, Netplay).
+
+- **Display:** full screen, exact pixels, internal resolution up to 2880p (12x), vsync, a Vulkan or OpenGL renderer, a frame-rate counter, and widescreen (a choice when the game is made).
+- **Retro filters:** scalers (sharp bilinear, 2xSAI, xBR), scanlines with a size, a phosphor mask and a curved screen, each adjustable.
+- **Sound:** music and effects volume, stereo or mono, output device.
+- **Cheats:** infinite health, infinite continues, infinite time, quick charge for player 1 and player 2, maximum score for each player, and **unlock all** (the expert mode, the extra time attack and the extra stage).
+- **Two players online:** rollback netplay (GekkoNet) over the internet or a LAN: host a game, join on the LAN, or join by address or room code. Linux and Windows builds can play each other.
+- **Saves:** the memory card is kept between runs, in `~/.local/share/Chargenblast` (or `ChargenblastData` beside the AppImage in portable mode).
+- **Menu:** restart or exit the game from it.
 
 ## Progress
 

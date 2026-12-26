@@ -157,7 +157,7 @@ def run(args, env, cwd, log, what):
         fail('%s failed (code %d). The log is %s' % (what, r.returncode, log.name))
 
 
-def run_progress(args, env, cwd, log, what, first, last, pattern):
+def run_progress(args, env, cwd, log, what, first, last, pattern, said=None):
     """as run(), with the percent between first and last from the lines pattern matches (group 1 of group 2 done)"""
     log.write('$ %s\n' % ' '.join(args)); log.flush()
     p = subprocess.Popen(args, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, errors='replace')
@@ -167,6 +167,9 @@ def run_progress(args, env, cwd, log, what, first, last, pattern):
         m = re.search(pattern, line)
         if m:
             say(first + (last - first) * int(m.group(1)) // max(1, int(m.group(2))), what)
+        elif said and line.startswith(tuple(said)):
+            k = [k for k in said if line.startswith(k)][0]
+            say(*said[k])
         elif line.startswith(('link:', 'census:', 'block:')):
             say(last, what)
     if p.wait():
@@ -225,7 +228,7 @@ def main():
                      env, work, log, 'Making the game\'s code', 30, 95, r'step (\d+) (\d+)')
     else:
         run_progress([py, '-I', os.path.join(work, 'tools', 'A-port', 'native_build.py'), '--jobs', str(a.jobs)],
-                     env, work, log, 'Making the game\'s code', 30, 90, r'compile: (\d+) of (\d+) files done')
+                     env, work, log, 'Making the game\'s code', 30, 90, r'compile: (\d+) of (\d+) files done', said={'duplicates:': (90, 'Translating the game\'s code. This takes a few minutes.')})
 
     say(96, 'Putting the game together.')
     if os.path.exists(out):
