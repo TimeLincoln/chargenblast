@@ -35,10 +35,10 @@ Licensed GPL-3.0 ([`LICENSE`](LICENSE)).
 graphics, sound, controllers and saves. Nothing made from the game is in this repo or in the download: the launcher makes the game on your
 machine from your own disc image.
 
-**Release 0.0.1 (Linux, an AppImage).** Start it and point it at your disc image (`.gdi` or `.cue`; it also looks beside itself). It checks the
+**Release 0.0.1 (Linux, an AppImage; Windows below).** Start it and point it at your disc image (`.gdi` or `.cue`; it also looks beside itself). It checks the
 disc, writes the game's C from [`port/package/recipe.json`](port/package/recipe.json), builds the game (a few minutes, with a progress bar) and
-starts it. The next start plays at once. The Windows build exists in [`port/windows/`](port/windows) but has only been run under wine, and has no
-release yet. CHD images are not supported.
+starts it. The next start plays at once. **Windows (untested):** a zip with `Chargenblast.exe`, made by [`port/package/windows/make-package.sh`](port/package/windows/make-package.sh).
+It works the same way. It has only been run under wine, never on Windows itself. CHD images are not supported.
 
 ### Control schemes
 

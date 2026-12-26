@@ -122,7 +122,7 @@ static int play(int argc, char **argv) // comes back when the game has ended, or
     SDL_PropertiesID p = SDL_CreateProperties();
     SDL_SetPointerProperty(p, SDL_PROP_PROCESS_CREATE_ARGS_POINTER, args);
     SDL_SetPointerProperty(p, SDL_PROP_PROCESS_CREATE_ENVIRONMENT_POINTER, env);
-    SDL_SetStringProperty(p, SDL_PROP_PROCESS_CREATE_WORKING_DIRECTORY_STRING, path(home, "bin"));
+    SetCurrentDirectoryA(path(home, "bin")); // SDL 3.2 has no working-directory property: the game starts in its folder
     SDL_Process *game = SDL_CreateProcessWithProperties(p);
     int code = 1;
     if (game)

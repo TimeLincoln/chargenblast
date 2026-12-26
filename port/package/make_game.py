@@ -235,14 +235,12 @@ def main():
         shutil.rmtree(out)
     os.makedirs(out)
     if WINDOWS:
-        shutil.copy(os.path.join(work, 'build', 'native-windows', 'disc'), os.path.join(out, 'chargenblast.block'))
+        shutil.copy(os.path.join(work, 'build', 'native-windows', 'chargenblast'), os.path.join(out, 'chargenblast.block'))
         for f in ('chargenblast.exe', 'SDL3.dll'):
             shutil.copy(os.path.join(kit, 'win', f), out)
     else:
         shutil.move(os.path.join(work, 'build', 'native', 'chargenblast'), os.path.join(out, 'chargenblast'))
     shutil.move(data, os.path.join(out, 'data'))
-    for f in os.listdir(os.path.join(work, 'port', 'art')):          # the controller picture and the licence beside it
-        pass
     shutil.rmtree(work)
     shutil.copy(os.path.join(kit, 'ID'), os.path.join(home, 'made-by'))
     say(100, 'Done.')
