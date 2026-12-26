@@ -1,0 +1,4 @@
+game    0C010080 0C05E710     # the game's own code; the NAOMI library, the C runtime and the SDK follow it
+bss     0C27BA20              # the end of the static data: the file ends at 0C27BA18 and no code loads an address between there and fixed (8 bytes, as the assembler takes no empty section)
+fixed   0C300000              # the lowest of the fixed buffers the game loads its files into (0C300000, 0C350000, 0C368000 ...)
+mixed   1                     # pieces without C: relays for far branches may go before a long block

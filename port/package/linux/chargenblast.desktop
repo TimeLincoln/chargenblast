@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Charge 'N Blast
+Comment=Native port of Charge 'N Blast (Dreamcast), made from your own disc
+Exec=launcher
+Icon=chargenblast
+Categories=Game;ArcadeGame;
+Terminal=false

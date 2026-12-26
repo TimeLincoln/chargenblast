@@ -1,0 +1,20 @@
+# Functions the C build takes from the original code (tools/8-build/relocasm.py asm_only). "no C form:" says C cannot stand in for it at all.
+FUN_8c06fbc0   # no C form: leaves its moved-on pointers (r4, r5, r6) and vertex (fr7, fr11) for the original code that calls it
+FUN_8c070760   # no C form: leaves its moved-on pointers (r4, r5, r6) and vertex (fr7, fr11) for the original code that calls it
+FUN_8c071b40   # no C form: leaves its result in fr4-fr9 and keeps r2-r5 for the original code that calls it
+FUN_8c071c00   # no C form: leaves its result in fr4-fr9 and keeps r2-r5 for the original code that calls it
+FUN_8c071fc0   # no C form: leaves the light vector in fr4-fr7 for the original code that calls it
+FUN_8c073894   # no C form: returns the blended colour in r5 and keeps r4, fr4-fr9 for the original code that calls it
+FUN_8c0c54e0   # clears the operand cache from uncached memory; C would run it cached
+FUN_8c0ceed0   # clears the operand cache from uncached memory; C would run it cached
+FUN_8c2784a0   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c2784a4   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c2784a8   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c2784cc   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c2784d4   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c071c92   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c278f7c   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c278f80   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c278fc0   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c279000   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop
+FUN_8c279080   # no C form: a handler of the command table FUN_8c278020 runs (8C2783A0): leaves the command pointer moved on in r4 for that loop

@@ -1,0 +1,7 @@
+# Katana SDK / compiler runtime code (not the game's); the repo's tools/progress.py reports it apart.
+# range <start> <end>: whole blocks; func <addr>: single SDK functions matched by signature.
+range 8c05e710 8c078000 NAOMI library and C runtime
+range 8c0b6000 8c0e1320 SDK libraries: Shinobi, Kamui, ADX
+range 8c277da0 8c27b910 NAOMI library: matrix and math routines
+func 8c0533fc OS_CriticalLock
+func 8c05a6ec kmUnloadDevice

@@ -1,0 +1,5 @@
+# Decisions about single words of the executable that tools/1-2-baseline/pointers.py cannot make from the bytes alone (it reads this file first).
+# These three read as addresses (0Cxxxxxx) but are data. Moved with the rest, the first one gave the player weapon AC instead of 0C.
+N 8c082a1c   # weapon table of FUN_8c022024: bytes 0c 0c 16 0c 16
+N 8c0a2d64   # two halfwords (0000, 0C17) in a table of records; the neighbouring records hold plain numbers there
+N 8c0a93f4   # byte table 00 02 04 08 00 0a 0b 0c 0d 0e ... read by gen_jh.c (8C0A93F0)
